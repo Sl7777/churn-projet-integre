@@ -1,23 +1,23 @@
-# 07 — Présentation
+# 07 — Presentation
 
-Placez ici les supports de la **soutenance finale** :
+Put here the material for the **final defense**:
 
-- Les slides (PowerPoint, Google Slides exporté, Keynote, Beamer, etc.).
-- Une éventuelle vidéo de démonstration de secours (en cas de souci réseau).
-- Le script ou les notes de présentation.
+- The slides (PowerPoint, exported Google Slides, Keynote, Beamer, etc.).
+- An optional backup demo video (in case of network issues).
+- The presentation script or speaker notes.
 
 ## Format
 
-- **Durée** : 20 minutes de présentation + 10 minutes de questions.
-- **Démonstration live** de l'application web : 5 minutes minimum.
-- Chaque membre de l'équipe doit prendre la parole.
+- **Duration**: 20 minutes of presentation + 10 minutes of questions.
+- **Live demo** of the web application: at least 5 minutes.
+- Every team member must speak.
 
-## Structure suggérée
+## Suggested structure
 
 ```
 07_presentation/
-├── slides.pptx          # ou .pdf, .key, etc.
-├── demo_backup.mp4      # vidéo de secours (optionnel)
-├── notes.md             # script de présentation
+├── slides.pptx          # or .pdf, .key, etc.
+├── demo_backup.mp4      # backup video (optional)
+├── notes.md             # presentation script
 └── README.md
 ```
