@@ -1,0 +1,34 @@
+|                    | type             |   % missing |   # outliers (IQR) |   % outliers (IQR) | method                | decision                                                                    |
+|:-------------------|:-----------------|------------:|-------------------:|-------------------:|:----------------------|:----------------------------------------------------------------------------|
+| CUSTOMER_NO        | identifier       |         0   |                nan |              nan   | —                     | Customer key — never used as an explanatory variable                        |
+| ACCOUNT_NO         | identifier       |         9.1 |                nan |              nan   | —                     | Account key; empty = customer without account → excluded from account grain |
+| NATIONALITY_REGION | categorical      |         0   |                nan |              nan   | —                     | Keep; group rare categories                                                 |
+| RESIDENCE_REGION   | categorical      |         0   |                nan |              nan   | —                     | Keep; group rare categories                                                 |
+| MARITAL_STATUS     | categorical      |        16.5 |                nan |              nan   | —                     | Keep; empty → 'Unknown' category                                            |
+| CUST_OPENING_DATE  | date             |         3.5 |                nan |              nan   | —                     | Convert; derive customer seniority; variable precision                      |
+| BIRTH_PERIOD       | numerical (band) |        13.2 |                  0 |                0   | IQR (+ z-score check) | Derive age / age band; empty → 'Unknown' (often legal entities)             |
+| NATURE_CLIENT      | categorical      |         0   |                nan |              nan   | —                     | Keep                                                                        |
+| BRANCH_GROUP       | categorical      |         0   |                nan |              nan   | —                     | Keep; AG00 = masked → separate category                                     |
+| SCORE_KYC          | categorical      |         0.2 |                nan |              nan   | —                     | Keep; empty → 'Unknown'                                                     |
+| COMPLETED_FILE     | boolean          |        48.8 |                nan |              nan   | —                     | Empty = not complete → boolean (no real missing value)                      |
+| LAST_REVIEW_DATE   | date             |         5.6 |                nan |              nan   | —                     | Derive 'months since last review'                                           |
+| NEXT__REVIEW_DATE  | date             |         5   |                nan |              nan   | —                     | Derive 'review overdue'; to be checked                                      |
+| ACCOUNT_STATUS     | target           |         9.1 |                nan |              nan   | —                     | Basis of the churn target; empty → row excluded                             |
+| ACCT_OPENING_DATE  | date             |        29.9 |                nan |              nan   | —                     | Derive account seniority; empty if no account                               |
+| ACCOUNT_CATEGORY   | categorical      |        29.9 |                nan |              nan   | —                     | DWH dimension; leakage risk to check in ML                                  |
+| ACCOUNT_TYPE_DESC  | categorical      |        29.9 |                nan |              nan   | —                     | Label redundant with ACCOUNT_CATEGORY → keep only one                       |
+| CURRENCY           | categorical      |        29.9 |                nan |              nan   | —                     | DWH dimension; leakage risk to check in ML                                  |
+| ACCT_CLOSE_DATE    | date             |        63.3 |                nan |              nan   | —                     | Closure time series; EXCLUDED from ML (leakage)                             |
+| CLOSURE_REASON     | categorical      |        70.7 |                nan |              nan   | —                     | Descriptive analysis of reasons; EXCLUDED from ML (leakage)                 |
+| ACCT_BALANCE       | numerical        |        29.9 |              99362 |               32.1 | IQR (+ z-score check) | Keep (overdrawn = normal) for reporting; EXCLUDED from ML (leakage)         |
+| INDUSTRY           | categorical      |         0   |                nan |              nan   | —                     | Keep; label from INDUSTRY.xlsx                                              |
+| SALARY             | numerical        |        71   |              17899 |               15.9 | IQR (+ z-score check) | Keep + 'unknown salary' flag; median imputation                             |
+| PRODUCT_GROUP      | categorical      |        41.8 |                nan |              nan   | —                     | Aggregate per account (# / diversity of products)                           |
+| PRODUCT_LINE       | categorical      |        41.8 |                nan |              nan   | —                     | Aggregate per account                                                       |
+| STARTDATE          | date             |        88   |                nan |              nan   | —                     | >85% empty → descriptive only                                               |
+| MATURITYDATE       | date             |        91.6 |                nan |              nan   | —                     | >85% empty → descriptive only                                               |
+| AMOUNT             | numerical        |        43.6 |              57126 |               20.9 | IQR (+ z-score check) | Capped; leakage risk to check; log for analysis                             |
+| FIXEDRATE          | numerical        |        89.5 |                937 |                1.8 | IQR (+ z-score check) | >85% empty → descriptive only                                               |
+| PRODUCT_STATUS     | categorical      |        88   |                nan |              nan   | —                     | EXCLUDED from ML (closure categories)                                       |
+| PARTYCLASS         | categorical      |         0   |                nan |              nan   | —                     | Keep                                                                        |
+| LOB                | categorical      |         0   |                nan |              nan   | —                     | Keep; label from TARGET.xlsx                                                |

@@ -1,6 +1,6 @@
 # Churn Project — Step-by-Step Guide
 
-Projet Intégré L3 Business Computing BI (ESPRIT) — based on the tutors' repo
+Integrated Project, L3 Business Computing BI (ESPRIT) — based on the tutors' repo
 `Aymenbenbrik/ProjetIntegreLBC` and its 4 PDFs in `00_documentation/`.
 
 > **Calendar** — Phase 1: week of 9/11 · Phase 2: week of 16/11 · Phase 3: 23/11 ·
@@ -67,7 +67,7 @@ Everyone writes their part of the report as they go.
 
 ---
 
-## Step 1 — Data understanding (`01_etl/notebooks/01_analyse_univariee.ipynb`)
+## Step 1 — Data understanding (`01_etl/notebooks/01_univariate_analysis.ipynb`)
 
 **Goal:** a documented notebook + a summary table per variable: *type, % missing, # outliers, method, proposed decision*.
 
@@ -198,7 +198,7 @@ Create one job per step, e.g.:
 
 Use **context variables** for DB host/user/password — never hard-code the password, never export it. Export: right-click job → *Export Job* → put the `.zip` (without data) in `01_etl/talend/`. Draw the flow diagram (`01_etl/schema_flux.png`, draw.io).
 
-### 2.4 Load controls (`02_data_warehouse/controles/controles.sql`)
+### 2.4 Load controls (`02_data_warehouse/checks/checks.sql`)
 ```sql
 SELECT count(*) FROM dwh.fact_account;                     -- = distinct accounts with status in source
 SELECT count(*) FROM dwh.dim_customer;                     -- = distinct customers
@@ -219,14 +219,14 @@ Compare each number with the same number computed in pandas → table in the rep
 3. DAX measures (document each one in `measures_dax.md`):
 
 ```dax
-Nb Comptes          = DISTINCTCOUNT(fact_account[account_no])
-Nb Comptes Clos     = CALCULATE([Nb Comptes], fact_account[is_churn] = 1)
-Taux Churn          = DIVIDE([Nb Comptes Clos], [Nb Comptes])
-Nb Clients          = DISTINCTCOUNT(fact_account[customer_key])
-Solde Moyen         = AVERAGE(fact_account[balance])
-Clotures (date)     = CALCULATE([Nb Comptes Clos],
+Nb Accounts         = DISTINCTCOUNT(fact_account[account_no])
+Nb Closed Accounts  = CALCULATE([Nb Accounts], fact_account[is_churn] = 1)
+Churn Rate          = DIVIDE([Nb Closed Accounts], [Nb Accounts])
+Nb Customers        = DISTINCTCOUNT(fact_account[customer_key])
+Average Balance     = AVERAGE(fact_account[balance])
+Closures (by date)  = CALCULATE([Nb Closed Accounts],
                         USERELATIONSHIP(fact_account[close_date_key], dim_date[date_key]))
-Anciennete Moy (ans)= AVERAGEX(fact_account,
+Avg Seniority (yrs) = AVERAGEX(fact_account,
                         DATEDIFF(RELATED(dim_date[full_date]), TODAY(), DAY) / 365.25)
 ```
 (For seniority, prefer computing a fixed reference date = max date in the data rather than `TODAY()`, since dates are shifted.)

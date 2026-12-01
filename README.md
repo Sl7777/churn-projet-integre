@@ -1,60 +1,60 @@
-# Projet Intégré — Analyse et Prédiction du Churn Client
+# Integrated Project — Customer Churn Analysis and Prediction
 
-> **École** : ESPRIT School of Business — Licence 3 Business Computing BI
-> **Tuteurs** : Aymen Ben Brik et Hela Hammami
-> **Année** : 2026
+> **School**: ESPRIT School of Business — Bachelor (L3) Business Computing BI
+> **Project tutors**: Aymen Ben Brik and Hela Hammami
+> **Year**: 2026
 
-Solution décisionnelle de bout en bout pour comprendre, mesurer et anticiper le churn :
-analyse des données → ETL Talend → entrepôt PostgreSQL → reporting Power BI →
-modèles prédictifs (LSTM/RNN + Machine Learning) → application web déployée.
+End-to-end decision-support solution to understand, measure and anticipate churn:
+data understanding → Talend ETL → PostgreSQL data warehouse → Power BI reporting →
+predictive models (LSTM/RNN + Machine Learning) → deployed web application.
 
-**Application déployée** : _à compléter (URL)_
+**Deployed application**: _to be completed (URL)_
 
-## Équipe
+## Team
 
-| Nom | Rôle principal | Branche |
+| Name | Main role | Branch |
 |---|---|---|
-| _À compléter_ | Compréhension des données + ETL Talend | `feature/etl` |
-| _À compléter_ | Data Warehouse + Power BI / DAX | `feature/dwh-powerbi` |
-| _À compléter_ | Série temporelle (LSTM/RNN) | `feature/time-series` |
-| _À compléter_ | ML churn + application web + UML | `feature/ml-webapp` |
+| _To be completed_ | Data understanding + Talend ETL | `feature/etl` |
+| _To be completed_ | Data warehouse + Power BI / DAX | `feature/dwh-powerbi` |
+| _To be completed_ | Time series (LSTM/RNN) | `feature/time-series` |
+| _To be completed_ | Churn ML + web app + UML | `feature/ml-webapp` |
 
-## Structure du dépôt
+## Repository structure
 
-| Dossier | Contenu |
+| Folder | Content |
 |---|---|
-| `01_etl/` | Analyse univariée (notebooks), jobs Talend exportés, schéma du flux |
-| `02_data_warehouse/` | Scripts SQL PostgreSQL, modèle en étoile, contrôles de chargement |
-| `03_power_bi/` | Captures et documentation des mesures DAX (`.pbix` remis hors GitHub) |
-| `04_machine_learning/` | Notebooks série temporelle (LSTM/RNN) et churn |
-| `05_web_app/` | Application web, diagrammes UML, déploiement |
-| `06_rapport/` | Sources et PDF final du rapport |
-| `07_presentation/` | Slides de soutenance |
-| `docs/` | Guide de travail de l'équipe |
-| `data/` | **Local uniquement, ignoré par git** (voir `data/README.md`) |
+| `01_etl/` | Univariate analysis (notebooks), exported Talend jobs, pipeline diagram |
+| `02_data_warehouse/` | PostgreSQL SQL scripts, star schema, load checks |
+| `03_power_bi/` | Screenshots and DAX measure documentation (`.pbix` delivered outside GitHub) |
+| `04_machine_learning/` | Time series (LSTM/RNN) and churn notebooks |
+| `05_web_app/` | Web application, UML diagrams, deployment |
+| `06_report/` | Report sources and final PDF |
+| `07_presentation/` | Defense slides |
+| `docs/` | Team working guide |
+| `data/` | **Local only, ignored by git** (see `data/README.md`) |
 
 ## Installation
 
-Prérequis : Python **3.11 ou 3.12** (TensorFlow), Git, PostgreSQL + pgAdmin, Talend, Power BI Desktop.
+Prerequisites: Python **3.11 or 3.12** (TensorFlow), Git, PostgreSQL + pgAdmin, Talend, Power BI Desktop.
 
 ```bash
-git clone <url-du-depot>
+git clone <repository-url>
 cd churn-projet-integre
 python3.12 -m venv venv
-source venv/bin/activate        # Windows : venv\Scripts\activate
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Puis copier les fichiers de données dans `data/` (voir `data/README.md`).
+Then copy the data files into `data/` (see `data/README.md`).
 
-## Règles
+## Rules
 
-- Aucune donnée dans le dépôt : `data/`, `*.csv`, `*.xlsx`, `*.pkl`, `*.pbix` sont ignorés.
-- Aucune tentative de ré-identification, aucune hypothèse sur l'origine des données.
-- L'application publique n'affiche que des agrégats et des profils fictifs.
-- Chaque membre travaille sur sa branche `feature/...` et ouvre une Pull Request vers `main`.
+- No data in the repository: `data/`, `*.csv`, `*.xlsx`, `*.pkl`, `*.pbix` are ignored.
+- No re-identification attempt and no assumption about the origin of the data.
+- The public application only shows aggregates and fictional profiles.
+- Each member works on their own `feature/...` branch and opens a Pull Request to `main`.
 
-## Livrables
+## Deliverables
 
-1. Lien du dépôt GitHub · 2. Rapport PDF (`06_rapport/`) · 3. Slides (`07_presentation/`) ·
-4. URL de l'application · 5. Diagrammes UML (`05_web_app/docs/uml/`)
+1. GitHub repository link · 2. PDF report (`06_report/`) · 3. Slides (`07_presentation/`) ·
+4. Application URL · 5. UML diagrams (`05_web_app/docs/uml/`)

@@ -1,29 +1,29 @@
 # 03 — Power BI
 
-Placez ici les livrables Power BI :
+Put here the Power BI deliverables:
 
-- Le fichier `.pbix` : **jamais dans le dépôt**, il est remis aux tuteurs hors GitHub.
-- Des captures d'écran des pages du rapport, sans ligne client.
-- La documentation des KPI et des mesures **DAX** (obligatoire).
+- The `.pbix` file: **never in the repository**, it is handed to the tutors outside GitHub.
+- Screenshots of the report pages, without any customer row.
+- Documentation of the KPIs and **DAX** measures (mandatory).
 
-## Contenu minimum attendu
+## Minimum expected content
 
-Au moins **3 pages** dans le rapport Power BI :
-1. **Vue d'ensemble** — KPIs clés, taux de churn global.
-2. **Analyse du churn** — segmentation par âge, secteur, ancienneté, produit.
-3. **Segmentation client** — profils et valeur client.
+At least **3 pages** in the Power BI report:
+1. **Overview** — key KPIs, overall churn rate.
+2. **Churn analysis** — breakdown by age, industry, seniority, product.
+3. **Customer segmentation** — profiles and customer value.
 
-*Bonus* : visualisation avec Databricks ; interface JavaScript.
+*Bonus*: visualization with Databricks; JavaScript interface.
 
-## Structure suggérée
+## Suggested structure
 
 ```
 03_power_bi/
-├── rapport.pbix         # local uniquement, NE JAMAIS COMMITER
+├── report.pbix          # local only, NEVER COMMIT
 ├── screenshots/
 │   ├── page1_overview.png
 │   ├── page2_churn.png
 │   └── page3_segments.png
-├── measures_dax.md      # documentation des mesures
+├── dax_measures.md      # measure documentation
 └── README.md
 ```

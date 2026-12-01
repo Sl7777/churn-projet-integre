@@ -1,49 +1,49 @@
-# 05 — Application Web
+# 05 — Web Application
 
-Placez ici le code de l'**interface web** et les instructions de déploiement.
+Put here the code of the **web interface** and the deployment instructions.
 
-## Fonctionnalités minimales attendues
+## Minimum expected features
 
-1. **Prédiction individuelle** : un formulaire pour saisir un profil fictif et obtenir un score de churn.
-2. **Prévision du KPI** : affichage de la prévision produite par le modèle LSTM/RNN.
-3. **KPI de synthèse** : indicateurs agrégés affichés sur la page d'accueil.
+1. **Individual prediction**: a form to enter a fictional profile and get a churn score.
+2. **KPI forecast**: display of the forecast produced by the LSTM/RNN model.
+3. **Summary KPIs**: aggregated indicators shown on the home page.
 
-## Diagrammes UML obligatoires
+## Mandatory UML diagrams
 
-- Cas d'utilisation **global**.
-- **Une seule** séquence.
-- Classes.
+- **Global** use case diagram.
+- **One single** sequence diagram.
+- Class diagram.
 
-Placez-les dans `docs/uml/`.
+Put them in `docs/uml/`.
 
-## Protection des données
+## Data protection
 
-L'application et son dépôt ne contiennent **aucune donnée** : ni ligne client, ni identifiant, ni export. Une liste de comptes à risque n'est permise que sur des profils fictifs ou derrière une authentification, sur un serveur non public.
+The application and its repository contain **no data**: no customer row, no identifier, no export. A list of at-risk accounts is only allowed on fictional profiles or behind authentication, on a non-public server.
 
 ## Bonus
 
-- **DevOps** : tests automatisés et intégration continue.
-- **Application mobile**.
+- **DevOps**: automated tests and continuous integration.
+- **Mobile application**.
 
-## Déploiement
+## Deployment
 
-L'application doit être **déployée** et accessible aux tuteurs. L'URL doit figurer dans le README principal du projet.
+The application must be **deployed** and reachable by the tutors. Its URL must appear in the main project README.
 
-Suggestions d'hébergement gratuit : Streamlit Community Cloud, Hugging Face Spaces, Render, Railway.
+Free hosting suggestions: Streamlit Community Cloud, Hugging Face Spaces, Render, Railway.
 
-## Structure suggérée (Streamlit)
+## Suggested structure (Streamlit)
 
 ```
 05_web_app/
-├── app.py               # point d'entrée Streamlit
-├── pages/               # pages additionnelles (Streamlit multi-pages)
+├── app.py               # Streamlit entry point
+├── pages/               # additional pages (Streamlit multipage)
 ├── utils/
-│   ├── model.py         # chargement et inférence du modèle
+│   ├── model.py         # model loading and inference
 │   └── preprocessing.py
-├── assets/              # logos, captures
-├── docs/uml/            # diagrammes UML
-├── tests/               # bonus DevOps
-├── requirements.txt     # dépendances spécifiques à l'app
-├── DEPLOY.md            # procédure de déploiement
+├── assets/              # logos, screenshots
+├── docs/uml/            # UML diagrams
+├── tests/               # DevOps bonus
+├── requirements.txt     # app-specific dependencies
+├── DEPLOY.md            # deployment procedure
 └── README.md
 ```

@@ -1,35 +1,35 @@
 # 04 — Machine Learning
 
-Placez ici les **modèles prédictifs** de la phase 4 :
+Put here the **predictive models** of phase 4:
 
-- Le **KPI fixé**, sa justification et l'analyse de sa série temporelle.
-- Le modèle de série temporelle en **Deep Learning (LSTM / RNN)**, comparé à une référence simple.
-- Les notebooks de **Machine Learning pour le churn**.
-- Le contrôle de la **fuite de cible** (voir `00_documentation/2_description_donnees.pdf`, section 5.1).
-- Le tableau comparatif des modèles et l'interprétabilité (importance des variables, SHAP).
-- *Bonus* : plusieurs KPI.
+- The **chosen KPI**, its justification and the analysis of its time series.
+- The **Deep Learning (LSTM / RNN)** time series model, compared with a simple baseline.
+- The **churn Machine Learning** notebooks.
+- The **target leakage** check (see the data description document, section 5.1).
+- The model comparison table and interpretability (feature importance, SHAP).
+- *Bonus*: several KPIs.
 
-Les modèles sauvegardés restent **hors du dépôt** : certains peuvent contenir des données d'entraînement.
+Saved models stay **out of the repository**: some may contain training data.
 
-## Contenu minimum attendu
+## Minimum expected content
 
-- **Série temporelle** : LSTM ou RNN évalué sur la fin de la série, avec MAE et RMSE, contre une prévision naïve.
-- **Churn** : au moins 3 modèles comparés (par ex. : régression logistique, Random Forest, XGBoost).
-- Métriques churn : precision, recall, F1, ROC-AUC, PR-AUC, avec un découpage par client.
-- Justification du modèle final retenu.
+- **Time series**: LSTM or RNN evaluated on the end of the series, with MAE and RMSE, against a naive forecast.
+- **Churn**: at least 3 models compared (e.g. logistic regression, Random Forest, XGBoost).
+- Churn metrics: precision, recall, F1, ROC-AUC, PR-AUC, with a split by customer.
+- Justification of the final model.
 
-## Structure suggérée
+## Suggested structure
 
 ```
 04_machine_learning/
 ├── notebooks/
-│   ├── 01_kpi_serie_temporelle.ipynb
+│   ├── 01_kpi_time_series.ipynb
 │   ├── 02_lstm_rnn.ipynb
 │   └── 03_churn_ml.ipynb
 ├── src/
 │   └── train.py
 ├── models/
-│   └── model_final.pkl   # local uniquement, jamais commité
-├── comparison.md         # tableau comparatif des modèles
+│   └── final_model.pkl   # local only, never committed
+├── comparison.md         # model comparison table
 └── README.md
 ```
