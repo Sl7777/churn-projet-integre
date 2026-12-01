@@ -1,0 +1,48 @@
+# ==========================================================
+# DATA — must NEVER be committed (project rule)
+# ==========================================================
+data/*
+!data/README.md
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.keras
+*.pbix
+*.sqlite
+*.db
+*.dump
+*.backup
+04_machine_learning/models/
+
+# Tutors' documentation (keep it locally, it lives in the tutors' repo)
+00_documentation/
+
+# ==========================================================
+# Python / Jupyter
+# ==========================================================
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Local reference copy of the tutors repo (contains data) + duplicate guide
+repo/
+/GUIDE_STEP_BY_STEP.md
